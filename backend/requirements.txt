@@ -1,0 +1,14 @@
+flask
+flask-cors
+flask-sqlalchemy
+flask-jwt-extended
+psycopg2-binary
+pgvector
+google-generativeai
+google-cloud-vision
+python-dotenv
+werkzeug
+pypdf
+fpdf2
+langchain-text-splitters
+rich

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Exam Evaluator | Professional LMS</title>
+    <!-- Google Fonts: Outfit (Headings) & Inter (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: { 950: '#020617' },
+                        indigo: { 500: '#6366f1' },
+                        primary: '#6366f1',
+                    },
+                    backgroundImage: {
+                        'gradient-primary': 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                        'gradient-vibgyor': 'linear-gradient(90deg, #ef4444, #f97316, #f59e0b, #10b981, #3b82f6, #6366f1, #8b5cf6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        :root {
+            --bg: #0f172a;
+            --sidebar-bg: #080f1e;
+            --surface: rgba(30, 41, 59, 0.7);
+            --border: rgba(255,255,255,0.06);
+            --border-hover: rgba(255,255,255,0.12);
+            --text: #f1f5f9;
+            --text-muted: #64748b;
+            --text-secondary: #94a3b8;
+            --accent: #6366f1;
+            --accent-light: rgba(99,102,241,0.12);
+            --accent-glow: rgba(99,102,241,0.08);
+            --green: #10b981;
+            --red: #ef4444;
+            --orange: #f97316;
+            --blue: #3b82f6;
+            --violet: #8b5cf6;
+        }
+
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --sidebar-bg: #e2e8f0;
+            --surface: rgba(255,255,255,0.85);
+            --border: rgba(0,0,0,0.08);
+            --border-hover: rgba(0,0,0,0.16);
+            --text: #0f172a;
+            --text-muted: #94a3b8;
+            --text-secondary: #64748b;
+            --accent: #6366f1;
+            --accent-light: rgba(99,102,241,0.12);
+            --accent-glow: rgba(99,102,241,0.06);
+            --green: #059669;
+            --red: #dc2626;
+            --orange: #ea580c;
+            --blue: #2563eb;
+            --violet: #7c3aed;
+        }
+
+        [data-theme="light"] .input-field {
+            background: rgba(0,0,0,0.04) !important;
+            color: var(--text) !important;
+        }
+        [data-theme="light"] .input-field:focus {
+            background: rgba(0,0,0,0.06) !important;
+        }
+        [data-theme="light"] select.input-field { color-scheme: light; }
+        [data-theme="light"] select.input-field option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        [data-theme="light"] .nav-item:hover { background: rgba(0,0,0,0.05); }
+        [data-theme="light"] h1,[data-theme="light"] h2,[data-theme="light"] h3,[data-theme="light"] h4 { color: var(--text); }
+
+        @layer base {
+            body { @apply font-body; background: var(--bg); color: var(--text); }
+            h1, h2, h3, h4 { @apply font-heading; color: var(--text); }
+        }
+        @layer components {
+            .glass {
+                background: var(--surface);
+                @apply backdrop-blur-xl rounded-xl border transition-all duration-200;
+                border-color: var(--border);
+            }
+            .glass:hover { border-color: var(--border-hover); }
+
+            .sidebar {
+                background: var(--sidebar-bg);
+                border-right: 1px solid var(--border);
+                @apply min-h-screen sticky top-0 flex-shrink-0 flex flex-col;
+            }
+
+            .btn {
+                @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-150 cursor-pointer;
+            }
+            .btn-primary {
+                background: var(--accent);
+                @apply text-white hover:opacity-90 active:scale-[0.98];
+            }
+            .btn-ghost {
+                @apply text-slate-400 hover:text-white hover:bg-white/5 active:scale-[0.98];
+            }
+            .btn-danger {
+                @apply text-slate-400 hover:text-red-400 hover:bg-red-500/10 active:scale-[0.98];
+            }
+
+            .input-wrap { @apply relative w-full; }
+            .input-field {
+                @apply w-full py-2.5 pl-10 pr-4 rounded-lg text-sm text-white transition-all font-body focus:outline-none;
+                background: rgba(255,255,255,0.04);
+                border: 1px solid var(--border);
+            }
+            .input-field:focus { border-color: var(--accent); background: rgba(255,255,255,0.07); }
+            .input-field::placeholder { color: var(--text-muted); }
+
+            /* ── Select / dropdown dark theme ── */
+            select.input-field {
+                color-scheme: dark;
+                cursor: pointer;
+            }
+            select.input-field option {
+                background-color: #1e1f30;
+                color: #e2e8f0;
+                padding: 8px 12px;
+                font-size: 0.875rem;
+            }
+            select.input-field option:checked,
+            select.input-field option:hover {
+                background-color: var(--accent);
+                color: #ffffff;
+            }
+            select.input-field option:disabled {
+                color: var(--text-muted);
+            }
+            .input-icon { @apply absolute left-3 top-1/2 -translate-y-1/2; color: var(--text-muted); }
+
+            .label { @apply block text-xs font-semibold mb-1.5; color: var(--text-secondary); }
+
+            .badge {
+                @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide;
+            }
+            .badge-success { background: rgba(16,185,129,0.12); color: var(--green); }
+            .badge-pending { background: rgba(234,179,8,0.12); color: #ca8a04; }
+            .badge-processing { background: rgba(59,130,246,0.12); color: var(--blue); }
+            .badge-failed { background: rgba(239,68,68,0.12); color: var(--red); }
+
+            .nav-item {
+                @apply flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-150 text-sm font-medium relative;
+                color: var(--text-muted);
+            }
+            .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+            .nav-item.active { background: var(--accent-light); color: var(--accent); }
+
+            .stat-card { @apply glass p-4 flex items-center gap-4; }
+
+            .text-gradient { @apply bg-gradient-primary bg-clip-text text-transparent; }
+            .text-muted { color: var(--text-muted); }
+            .text-secondary { color: var(--text-secondary); }
+
+            .dashboard-container { @apply flex min-h-screen; background: var(--bg); }
+            .main-content { @apply flex-1 min-w-0 p-8; }
+
+            .section-header { @apply flex items-center justify-between mb-6; }
+            .section-title { @apply text-lg font-bold font-heading; }
+
+            .form-card { @apply glass p-6 max-w-2xl; }
+            .form-group { @apply flex flex-col gap-1.5 mb-5; }
+
+            .drop-zone {
+                @apply rounded-xl border-2 border-dashed py-10 text-center cursor-pointer transition-all duration-150;
+                border-color: var(--border);
+            }
+            .drop-zone:hover { border-color: var(--accent); background: var(--accent-glow); }
+
+            .table-row { @apply border-b transition-colors; border-color: var(--border); }
+            .table-row:hover { background: rgba(255,255,255,0.02); }
+            .table-row:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom": "https://esm.sh/react-dom@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "react-router-dom": "https://esm.sh/react-router-dom@6.11.2?deps=react@18.2.0",
+        "lucide-react": "https://esm.sh/lucide-react@0.263.1?deps=react@18.2.0",
+        "axios": "https://esm.sh/axios@1.4.0",
+        "framer-motion": "https://esm.sh/framer-motion@10.12.16?deps=react@18.2.0",
+        "chart.js": "https://esm.sh/chart.js@4.3.0",
+        "react-chartjs-2": "https://esm.sh/react-chartjs-2@5.2.0?deps=react@18.2.0,chart.js@4.3.0",
+        "clsx": "https://esm.sh/clsx@1.2.1",
+        "tailwind-merge": "https://esm.sh/tailwind-merge@1.13.0"
+      }
+    }
+    </script>
+
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

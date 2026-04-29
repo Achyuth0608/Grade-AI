@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:localhost)",
+      "Bash(curl -s http://localhost:5000)",
+      "Bash(curl -s http://localhost:5000/static/js/Dashboard.js)",
+      "Bash(cd d:\\\\\\\\Projects\\\\\\\\ExamFileExtraction)"
+    ]
+  }
+}
